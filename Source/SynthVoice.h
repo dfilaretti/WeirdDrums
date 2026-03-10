@@ -16,6 +16,12 @@
 #include "WhiteNoiseGenerator.h"
 #include "Distortion.h"
 
+#if JUCE_MAJOR_VERSION >= 6
+using juce_float_ptr = std::atomic<float> *;
+#else
+using juce_float_ptr = float *;
+#endif
+
 class SynthVoice : public SynthesiserVoice
 {
 public:
@@ -48,22 +54,22 @@ public:
 	}
 
 	//==============================================================================
-	void setParamPointers ( float* oscAttack,  
-		                    float* oscDecay,
-		                    float* oscFreq,
-		                    float* oscSelection,
-		                    float* oscPitchEnvAmount,
-		                    float* oscPitchEnvRate,
-		                    float* oscPitchLfoAmount,
-		                    float* oscPitchLfoRate,
-		                    float* noiseFilterType,
-		                    float* noiseFilterCutoff,
-		                    float* noiseFilterRes,
-		                    float* noiseAttack,
-		                    float* noiseDecay,
-		                    float* masterMix,
-		                    float* masterDistortionAmount,
-		                    float* masterLevel ) 
+	void setParamPointers ( juce_float_ptr oscAttack,  
+		                    juce_float_ptr oscDecay,
+		                    juce_float_ptr oscFreq,
+		                    juce_float_ptr oscSelection,
+		                    juce_float_ptr oscPitchEnvAmount,
+		                    juce_float_ptr oscPitchEnvRate,
+		                    juce_float_ptr oscPitchLfoAmount,
+		                    juce_float_ptr oscPitchLfoRate,
+		                    juce_float_ptr noiseFilterType,
+		                    juce_float_ptr noiseFilterCutoff,
+		                    juce_float_ptr noiseFilterRes,
+		                    juce_float_ptr noiseAttack,
+		                    juce_float_ptr noiseDecay,
+		                    juce_float_ptr masterMix,
+		                    juce_float_ptr masterDistortionAmount,
+		                    juce_float_ptr masterLevel ) 
 	{
 		envAttack            = oscAttack;
 		envDecay             = oscDecay;
@@ -320,24 +326,24 @@ private:
  	
 	//==============================================================================
 	// OSC 
-	float* oscWaveform;
-	float* currentNoteFrequency;
-	float* envAttack;
-	float* envDecay;
-	float* pitchEnvAmount;
-	float* pitchEnvRate;
-	float* pitchLfoAmount;
-	float* pitchLfoRate;
+	juce_float_ptr oscWaveform;
+	juce_float_ptr currentNoteFrequency;
+	juce_float_ptr envAttack;
+	juce_float_ptr envDecay;
+	juce_float_ptr pitchEnvAmount;
+	juce_float_ptr pitchEnvRate;
+	juce_float_ptr pitchLfoAmount;
+	juce_float_ptr pitchLfoRate;
 
 	// NOISE 
-	float* filterType;
-	float* filterCutoff;
-	float* filterRes;
-	float* noiseEnvAttack; 
-	float* noiseEnvDecay;
+	juce_float_ptr filterType;
+	juce_float_ptr filterCutoff;
+	juce_float_ptr filterRes;
+	juce_float_ptr noiseEnvAttack; 
+	juce_float_ptr noiseEnvDecay;
 
 	// MASTER 
-	float* mix; 
-	float* distortionAmount;
-	float* level; 
+	juce_float_ptr mix; 
+	juce_float_ptr distortionAmount;
+	juce_float_ptr level; 
 };
